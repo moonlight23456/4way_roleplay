@@ -11,7 +11,7 @@ Fekete-arany magyar ESX Legacy roleplay alap, FRC gazdasági megjelenéssel és 
 4. Add meg a Cfx.re license key-t és egy üres tesztadatbázis kapcsolati adatait.
 5. Hagyd végigfutni a telepítést, majd ellenőrizd a szerverkonzolt.
 
-**Fontos:** első telepítést mindig új, üres adatbázisba végezz. Ne használd éles adatbázison mentés nélkül.
+**Fontos:** első telepítést mindig új, üres adatbázisba végezz. Ne használd éles adatbázison mentés nélkül. A repository-nak Public láthatóságúnak kell lennie, mert a txAdmin recept és a `download_github` lépés nyilvános GitHub-letöltést használ.
 
 ## Staff jogosultság
 
@@ -35,7 +35,7 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 
 ## Munkák és hobbik
 
-A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`.
+A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`.
 
 ## Fontos fejlesztési állapot
 
