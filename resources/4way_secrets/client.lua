@@ -28,12 +28,7 @@ CreateThread(function()
 end)
 
 RegisterNetEvent('4way_secrets:result', function(success, message)
-    lib.notify({
-        title = '4WAY | TITKOS FELFEDEZÉS',
-        description = message,
-        type = success and 'success' or 'inform',
-        duration = 7000
-    })
+    exports['4way_branding']:Notify({ title = '4WAY | TITKOS FELFEDEZÉS', description = message, type = success and 'success' or 'inform' })
 end)
 
 AddEventHandler('onResourceStop', function(resource)
