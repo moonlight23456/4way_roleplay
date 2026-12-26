@@ -1,0 +1,46 @@
+# 4WAY ROLEPLAY
+
+Fekete-arany magyar ESX Legacy roleplay alap, FRC gazdasági megjelenéssel és saját 4WAY resource-okkal.
+
+## Telepítés txAdminnal
+
+1. Nyisd meg a txAdmin Server Deployer felületét.
+2. Válaszd az Import recipe from URL lehetőséget.
+3. Add meg ezt az URL-t:
+   `https://raw.githubusercontent.com/moonlight23456/4way_roleplay/main/recipe.yaml`
+4. Add meg a Cfx.re license key-t és egy üres tesztadatbázis kapcsolati adatait.
+5. Hagyd végigfutni a telepítést, majd ellenőrizd a szerverkonzolt.
+
+**Fontos:** első telepítést mindig új, üres adatbázisba végezz. Ne használd éles adatbázison mentés nélkül.
+
+## Staff jogosultság
+
+A `server.cfg` fájlban keresd a STAFF AZONOSITOK részt. A saját FiveM license azonosítódat add meg, például:
+
+```cfg
+add_principal identifier.license:SAJAT_LICENSE group.owner
+```
+
+A csoportok: owner, coowner, developer, sm, cm, op, ac, sa, a4, a3, a2, a1, helper.
+
+A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel nyílik, de előtte `/adminduty` paranccsal szolgálatba kell lépni.
+
+## Jelenlegi saját rendszerek
+
+- 4way_core: közös beállítások, FRC címke és adminnapló.
+- 4way_admin: duty-kapcsoló, O billentyűs panel, játékoslista, alap adminműveletek.
+- 4way_report: report beküldés, kategória, cooldown és SQL tárolás.
+- 4way_world: első szellemvadász titkos esemény, tevékenység-adatbázis és jutalomellenőrzés.
+
+## Fontos fejlesztési állapot
+
+Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljes frakció- és rangrendszerek, EMS sérülésrendszer, rendvédelem, szerelői munkák, civil munkák, telefon, lakások, járműtulajdon, ruhacsomagok, staff ruha, HUD, loading screen és további easter eggek.
+
+A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
+
+## Biztonság
+
+- Soha ne tölts fel Cfx license key-t, adatbázisjelszót, Discord bot tokent vagy webhookot GitHubra.
+- A report és admin műveletek szerveroldali ellenőrzést kapnak.
+- A szellemvadászat jutalma szerveroldali pozíció- és lépésellenőrzés után jár.
+- A bizonytalan anti-cheat észlelések automatikus kitiltás helyett naplózást igényelnek.
