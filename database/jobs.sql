@@ -1,6 +1,6 @@
 -- 4WAY ROLEPLAY job definitions for ESX Legacy
 -- Safe to run repeatedly: existing job names and grade pairs are not duplicated.
-INSERT IGNORE INTO `jobs` (`name`, `label`) VALUES
+INSERT INTO `jobs` (`name`, `label`) VALUES
 ('police','Rendőrség'),
 ('sheriff','Megyei rendészet'),
 ('ambulance','Mentőszolgálat'),
@@ -24,7 +24,8 @@ INSERT IGNORE INTO `jobs` (`name`, `label`) VALUES
 ('diver','Búvár'),
 ('hunter','Vadász'),
 ('journalist','Újságíró'),
-('pilot','Pilóta');
+('pilot','Pilóta')
+ON DUPLICATE KEY UPDATE `label` = VALUES(`label`);
 
 -- job_grades uses an auto-increment id; insert only missing (job_name, grade) pairs.
 INSERT INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`, `skin_male`, `skin_female`)
