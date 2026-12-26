@@ -275,9 +275,7 @@ tasks:
   - action: query_database
     file: ./resources/[esx_addons]/esx_vehicleshop/esx_vehicleshop.sql
 
-  # Garage schema extends owned_vehicles, so it must run after vehicleshop.
-  - action: query_database
-    file: ./resources/[esx_addons]/esx_garage/esx_garage.sql
+  # esx_garage performs its own guarded schema migration at resource startup.
 
   - action: query_database
     file: ./resources/[esx_addons]/esx_weaponshop/esx_weaponshop.sql
