@@ -21,9 +21,9 @@ A `server.cfg` fájlban keresd a STAFF AZONOSITOK részt. A saját FiveM license
 add_principal identifier.license:SAJAT_LICENSE group.owner
 ```
 
-A csoportok: owner, coowner, developer, sm, cm, op, ac, sa, a4, a3, a2, a1, helper.
+A csoportok: owner, coowner, developer, sm, cm, op, ac, sa, a4, a3, a2, a1, helper. A txAdmin recept az `es_extended/shared/config/main.lua` fájlban is beállítja az ESX `Config.AdminGroups`, `Config.CommandPermissions` listáit, és a készpénz megnevezését FRC-re állítja. A `helper` szándékosan nem kap ESX admin parancsjogot.
 
-A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel nyílik, de előtte `/adminduty` paranccsal szolgálatba kell lépni.
+A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel nyílik, de előtte `/adminduty` paranccsal szolgálatba kell lépni. Az ESX parancs-ACE regisztrációhoz a `server.cfg` engedélyezi az `es_extended` számára az `add_ace`, `add_principal` és `remove_principal` parancsokat.
 
 ## Jelenlegi saját rendszerek
 
