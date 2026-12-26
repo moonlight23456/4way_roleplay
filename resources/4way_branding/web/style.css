@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--gold:#D6A84F;--gold2:#f4d58c;--black:#08090b;--panel:rgba(9,10,12,.91);--line:rgba(214,168,79,.32);--white:#f5f2ea}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Arial,sans-serif;color:var(--white)}
+.loading-body{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#292015 0%,#11100d 37%,#060708 78%);display:grid;place-items:center}
+.ambient{position:absolute;width:50vw;height:50vw;border-radius:50%;filter:blur(100px);opacity:.11;background:#d6a84f;pointer-events:none}.ambient-one{left:-20vw;top:-20vw}.ambient-two{right:-22vw;bottom:-30vw}
+.loading-shell{position:relative;width:min(760px,88vw);text-align:center;padding:44px 50px 32px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(18,18,17,.94),rgba(6,7,8,.93));box-shadow:0 25px 100px #000b;border-radius:8px}
+.brand-logo{width:148px;height:148px;filter:drop-shadow(0 0 28px #d6a84f30)}
+.eyebrow{margin-top:5px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:5px}
+h1{font:800 clamp(40px,7vw,68px)/1 'Barlow Condensed',sans-serif;letter-spacing:2px;margin:12px 0 6px}h1 span{color:var(--gold)}
+.loading-subtitle{color:#aaa69b;font-size:13px;letter-spacing:1px;margin:12px 0 44px}
+.loading-status{display:flex;align-items:center;gap:10px;text-align:left;color:#c9c4b8;font-size:12px}.loading-status b{margin-left:auto;color:var(--gold2);font-variant-numeric:tabular-nums}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 1.4s infinite}
+.progress-track{height:5px;background:#28251e;border-radius:20px;margin-top:12px;overflow:hidden}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,#8f6421,var(--gold2));box-shadow:0 0 14px #d6a84f80;transition:width .25s}
+.loading-footer{display:flex;justify-content:space-between;color:#777165;font-size:9px;letter-spacing:2px;margin-top:28px}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+.hud-body{background:transparent;overflow:hidden;pointer-events:none}.hud{position:absolute;top:3.2vh;right:2.2vw;min-width:290px;padding:12px 14px;background:linear-gradient(135deg,rgba(8,9,10,.88),rgba(19,17,13,.83));border:1px solid var(--line);border-radius:5px;box-shadow:0 8px 30px #0005}
+.hud-brand{display:flex;align-items:center;gap:9px;border-bottom:1px solid #d6a84f35;padding-bottom:8px}.hud-brand img{width:36px;height:36px}.hud-brand strong{font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:1.5px}.hud-brand em{color:var(--gold);font-style:normal}.hud-brand small{display:block;color:#9e9686;font-size:8px;letter-spacing:2px;margin-top:1px}
+.hud-info{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:12px;padding:10px 0}.hud-info small{display:block;color:#968e80;font-size:8px;letter-spacing:1.3px}.hud-info b{display:block;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{display:flex;align-items:center;gap:7px}.stat span{font-size:8px;color:#b5ad9e;width:30px}.bar{height:5px;background:#39352e;flex:1;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .2s}.stat:nth-child(2) .bar i{background:#9da8b4}
+.hud-money{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #d6a84f35}.hud-money span{font-size:9px;letter-spacing:2px;color:var(--gold)}.hud-money b{font-size:15px;font-variant-numeric:tabular-nums}
+.notifications{position:absolute;right:2.2vw;top:22vh;display:flex;flex-direction:column;gap:8px;width:300px}.toast{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;box-shadow:0 8px 25px #0007;animation:toastIn .25s ease}.toast img{width:32px;height:32px}.toast strong{font-size:11px;letter-spacing:.5px;color:var(--gold2)}.toast p{font-size:11px;line-height:1.4;color:#d4d0c8;margin:4px 0 0}.toast.error{border-left-color:#c45c54}.toast.success{border-left-color:#88ad72}
+@keyframes toastIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
