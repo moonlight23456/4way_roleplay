@@ -69,6 +69,10 @@ RegisterNetEvent('4way_activities:completeStep', function()
             xPlayer.identifier, state.id, activity.xp
         })
 
+        exports['4way_core']:SendDiscordLog('activities', 'Tevékenység teljesítve', ('%s teljesítette: %s'):format(GetPlayerName(src) or 'Unknown', activity.label), {
+            { name = 'Jutalom', value = ('%s FRC'):format(reward), inline = true },
+            { name = 'Azonosító', value = xPlayer.identifier, inline = true }
+        })
         TriggerClientEvent('4way_activities:completed', src, reward)
         state.step = 1
         state.lastStepAt = now
