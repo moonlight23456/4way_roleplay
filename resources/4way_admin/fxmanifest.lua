@@ -14,4 +14,4 @@ server_scripts {
     'server.lua'
 }
 
-dependencies { 'es_extended', 'ox_lib', 'oxmysql' }
+dependencies { 'es_extended', 'ox_lib', 'oxmysql', '4way_branding' }
