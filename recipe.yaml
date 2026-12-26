@@ -98,6 +98,13 @@ tasks:
   - action: replace_string
     file: ./resources/[core]/es_extended/shared/config/main.lua
     search: |
+      Config.MaxWeight = 24 -- the max inventory weight without a backpack
+    replace: |
+      Config.MaxWeight = 30 -- 4WAY: 30 kg base inventory weight
+
+  - action: replace_string
+    file: ./resources/[core]/es_extended/shared/config/main.lua
+    search: |
       Config.AdminGroups = {
           ["owner"] = true,
           ["admin"] = true,
