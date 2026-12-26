@@ -163,6 +163,151 @@ ActivitiesConfig.Jobs = {
             vector3( -72.4,  -818.1, 326.2)
         }
     }
+
+    taxi = {
+        label = 'Taxis',
+        category = 'civil',
+        description = 'Utasok felvétele és célba juttatása.',
+        reward = { min = 190, max = 310 },
+        xp = 15,
+        points = {
+            vector3(895.2, -179.4, 74.7),
+            vector3(-1034.6, -2733.6, 20.2),
+            vector3( -551.4, -191.8, 38.2)
+        }
+    },
+    garbage = {
+        label = 'Hulladékszállító',
+        category = 'civil',
+        description = 'Városi hulladékgyűjtési útvonal.',
+        reward = { min = 240, max = 360 },
+        xp = 17,
+        points = {
+            vector3(-321.3, -1545.9, 31.0),
+            vector3( -17.8, -1442.2, 31.1),
+            vector3(  98.2, -1282.4, 29.3)
+        }
+    },
+    tow = {
+        label = 'Autómentő',
+        category = 'civil',
+        description = 'Meghibásodott járművek elszállítása.',
+        reward = { min = 250, max = 380 },
+        xp = 18,
+        points = {
+            vector3(409.4, -1623.1, 29.3),
+            vector3(1180.2, -330.5, 69.3),
+            vector3(-1155.4, -2005.2, 13.2)
+        }
+    },
+    security = {
+        label = 'Biztonsági őr',
+        category = 'civil',
+        description = 'Járőrözés kijelölt szolgálati pontokon.',
+        reward = { min = 210, max = 330 },
+        xp = 15,
+        points = {
+            vector3(-561.4, -132.2, 38.2),
+            vector3(  24.4, -1346.2, 29.5),
+            vector3(  12.4, -1098.2, 29.8)
+        }
+    },
+    busdriver = {
+        label = 'Buszsofőr',
+        category = 'civil',
+        description = 'Városi és elővárosi megállók bejárása.',
+        reward = { min = 230, max = 350 },
+        xp = 16,
+        points = {
+            vector3(454.2, -600.3, 28.6),
+            vector3(-252.4, -886.1, 30.6),
+            vector3(307.2, -766.4, 29.3)
+        }
+    },
+    electrician = {
+        label = 'Villanyszerelő',
+        category = 'civil',
+        description = 'Hálózati karbantartás és hibapontok ellenőrzése.',
+        reward = { min = 260, max = 390 },
+        xp = 19,
+        points = {
+            vector3(717.4, -976.2, 24.9),
+            vector3(  44.2, -1748.3, 29.5),
+            vector3( 890.2, -2172.4, 30.5)
+        }
+    },
+    hunter = {
+        label = 'Vadász',
+        category = 'hobby',
+        description = 'Kijelölt vadászterületek felkeresése.',
+        reward = { min = 170, max = 280 },
+        xp = 13,
+        points = {
+            vector3(-1493.4, 4981.2, 63.4),
+            vector3(-1127.4, 4900.2, 218.2),
+            vector3(  1450.2,  6330.4, 23.9)
+        }
+    },
+    pilot = {
+        label = 'Pilóta',
+        category = 'civil',
+        description = 'Repülőtéri ellenőrzőpontok és szállítási útvonalak.',
+        reward = { min = 320, max = 480 },
+        xp = 22,
+        points = {
+            vector3(-1034.6, -2733.6, 20.2),
+            vector3( 1736.4,  3288.2, 41.2),
+            vector3( 2122.4,  4796.2, 41.1)
+        }
+    },
+    reporter = {
+        label = 'Újságíró',
+        category = 'civil',
+        description = 'Helyszíni tudósítások és városi hírek gyűjtése.',
+        reward = { min = 160, max = 260 },
+        xp = 12,
+        points = {
+            vector3(-598.4, -929.2, 23.9),
+            vector3(  196.2, -934.4, 30.7),
+            vector3(  -44.4, -1752.2, 29.4)
+        }
+    },
+    realestate = {
+        label = 'Ingatlanügynök',
+        category = 'civil',
+        description = 'Ingatlanok bemutatása és helyszíni felmérése.',
+        reward = { min = 180, max = 300 },
+        xp = 14,
+        points = {
+            vector3(-710.4, 268.2, 84.4),
+            vector3(-127.2, -641.4, 168.8),
+            vector3( 342.2, 437.4, 149.4)
+        }
+    },
+    cardealer = {
+        label = 'Autókereskedő',
+        category = 'civil',
+        description = 'Bemutatótermi és tesztvezetési állomások.',
+        reward = { min = 200, max = 320 },
+        xp = 15,
+        points = {
+            vector3(-33.4, -1102.2, 26.4),
+            vector3(-45.2, -1097.4, 26.4),
+            vector3(-773.4, -233.2, 37.1)
+        }
+    },
+    mechanic = {
+        label = 'Szerelő',
+        category = 'civil',
+        description = 'Szervizállomások és alkatrészpontok ellenőrzése.',
+        reward = { min = 220, max = 340 },
+        xp = 16,
+        points = {
+            vector3(-347.2, -133.4, 39.0),
+            vector3(731.4, -1088.2, 22.2),
+            vector3(1174.4, 2640.2, 37.8)
+        }
+    },
 }
 
 ActivitiesConfig.CategoryLabels = {
