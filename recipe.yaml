@@ -248,6 +248,9 @@ tasks:
   - action: query_database
     file: ./tmp/4way/database/4way.sql
 
+  - action: query_database
+    file: ./tmp/4way/database/jobs.sql
+
   - action: move_path
     src: ./tmp/4way/resources
     dest: ./resources/[4way]
