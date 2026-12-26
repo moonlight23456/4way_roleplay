@@ -23,19 +23,11 @@ PREPARE s FROM @banking_migration; EXECUTE s; DEALLOCATE PREPARE s;
 SET @banking_migration := (SELECT IF(
   EXISTS(SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'banking' AND INDEX_NAME = 'idx_banking_time'),
   'SELECT 1',
-  'SET @fourway_guard_1_exists = (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'banking' AND INDEX_NAME = 'idx_banking_time');
-SET @fourway_guard_1_sql = IF(@fourway_guard_1_exists = 0, 'ALTER TABLE `banking` ADD INDEX `idx_banking_time` (`time`)''))', 'SELECT 1');
-PREPARE fourway_stmt_1 FROM @fourway_guard_1_sql;
-EXECUTE fourway_stmt_1;
-DEALLOCATE PREPARE fourway_stmt_1;
+  'ALTER TABLE `banking` ADD INDEX `idx_banking_time` (`time`)'));
 PREPARE s FROM @banking_migration; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @banking_migration := (SELECT IF(
   EXISTS(SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'pincode'),
   'SELECT 1',
-  'SET @fourway_guard_2_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'pincode');
-SET @fourway_guard_2_sql = IF(@fourway_guard_2_exists = 0, 'ALTER TABLE `users` ADD COLUMN `pincode` INT NULL''))', 'SELECT 1');
-PREPARE fourway_stmt_2 FROM @fourway_guard_2_sql;
-EXECUTE fourway_stmt_2;
-DEALLOCATE PREPARE fourway_stmt_2;
+  'ALTER TABLE `users` ADD COLUMN `pincode` INT NULL'));
 PREPARE s FROM @banking_migration; EXECUTE s; DEALLOCATE PREPARE s;
