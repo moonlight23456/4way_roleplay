@@ -23,6 +23,7 @@ client_scripts {
 
 dependencies {
     'es_extended',
+    '4way_branding',
     'ox_lib',
     'oxmysql'
 }
