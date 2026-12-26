@@ -45,6 +45,144 @@ tasks:
     src: ./tmp/esx-core/[core]
     dest: ./resources/[core]
 
+  # 4WAY: ESX admin groups, command ACLs and FRC account label
+  - action: replace_string
+    file: ./resources/[core]/es_extended/shared/config/main.lua
+    search: |
+      Config.Accounts = {
+          bank = {
+              label = TranslateCap("account_bank"),
+              round = true,
+              transferable = false,
+          },
+          black_money = {
+              label = TranslateCap("account_black_money"),
+              round = true,
+          },
+          money = {
+              label = TranslateCap("account_money"),
+              round = true,
+          },
+      }
+    replace: |
+      Config.Accounts = {
+          bank = {
+              label = TranslateCap("account_bank"),
+              round = true,
+              transferable = false,
+          },
+          black_money = {
+              label = TranslateCap("account_black_money"),
+              round = true,
+          },
+          money = {
+              label = "FRC",
+              round = true,
+          },
+      }
+
+  - action: replace_string
+    file: ./resources/[core]/es_extended/shared/config/main.lua
+    search: |
+      Config.AdminGroups = {
+          ["owner"] = true,
+          ["admin"] = true,
+      }
+    replace: |
+      Config.AdminGroups = {
+          ["owner"] = true,
+          ["coowner"] = true,
+          ["developer"] = true,
+          ["sm"] = true,
+          ["cm"] = true,
+          ["op"] = true,
+          ["ac"] = true,
+          ["sa"] = true,
+          ["a4"] = true,
+          ["a3"] = true,
+          ["a2"] = true,
+          ["a1"] = true,
+      }
+
+  - action: replace_string
+    file: ./resources/[core]/es_extended/shared/config/main.lua
+    search: |
+      Config.CommandPermissions = {
+          ["setcoords"]           = { "owner", "admin" }, -- /setcoords, /tp
+          ["setjob"]              = { "owner", "admin" },
+          ["car"]                 = { "owner", "admin" },
+          ["cardel"]              = { "owner", "admin" }, -- /cardel, /dv
+          ["fix"]                 = { "owner", "admin" }, -- /fix, /repair
+          ["setaccountmoney"]     = { "owner", "admin" },
+          ["giveaccountmoney"]    = { "owner", "admin" },
+          ["removeaccountmoney"]  = { "owner", "admin" },
+          ["giveitem"]            = { "owner", "admin" },
+          ["giveweapon"]          = { "owner", "admin" },
+          ["giveammo"]            = { "owner", "admin" },
+          ["giveweaponcomponent"] = { "owner", "admin" },
+          ["clearall"]            = { "owner", "admin" }, -- /clearall, /clsall
+          ["refreshjobs"]         = { "owner", "admin" },
+          ["refreshitems"]        = { "owner", "admin" },
+          ["clearinventory"]      = { "owner", "admin" },
+          ["clearloadout"]        = { "owner", "admin" },
+          ["setgroup"]            = { "owner", "admin" },
+          ["save"]                = { "owner", "admin" },
+          ["saveall"]             = { "owner", "admin" },
+          ["goto"]                = { "owner", "admin" },
+          ["bring"]               = { "owner", "admin" },
+          ["kill"]                = { "owner", "admin" },
+          ["freeze"]              = { "owner", "admin" },
+          ["unfreeze"]            = { "owner", "admin" },
+          ["setdim"]              = { "owner", "admin" }, -- /setdim, /setbucket
+          ["players"]             = { "owner", "admin" },
+          ["noclip"]              = { "owner", "admin" },
+          ["tpm"]                 = { "owner", "admin" },
+          ["coords"]              = { "owner", "admin" },
+          ["clear"]               = { "user", "admin", "owner" }, -- /clear, /cls
+          ["group"]               = { "user", "admin", "owner" },
+          ["job"]                 = { "user", "admin", "owner" },
+          ["info"]                = { "user", "admin", "owner" },
+          ["playtime"]            = { "user", "admin", "owner" },
+      }
+    replace: |
+      Config.CommandPermissions = {
+          ["setcoords"]           = { "owner", "coowner", "developer", "sm" },
+          ["setjob"]              = { "owner", "coowner", "developer", "sm", "cm", "op" },
+          ["car"]                 = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3", "a2" },
+          ["cardel"]              = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3", "a2" },
+          ["fix"]                 = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3", "a2" },
+          ["setaccountmoney"]     = { "owner", "coowner", "developer", "sm" },
+          ["giveaccountmoney"]    = { "owner", "coowner", "developer", "sm" },
+          ["removeaccountmoney"]  = { "owner", "coowner", "developer", "sm" },
+          ["giveitem"]            = { "owner", "coowner", "developer", "sm", "sa" },
+          ["giveweapon"]          = { "owner", "coowner", "developer", "sm" },
+          ["giveammo"]            = { "owner", "coowner", "developer", "sm" },
+          ["giveweaponcomponent"] = { "owner", "coowner", "developer", "sm" },
+          ["clearall"]            = { "owner", "coowner", "developer", "sm" },
+          ["refreshjobs"]         = { "owner", "coowner", "developer", "sm" },
+          ["refreshitems"]        = { "owner", "coowner", "developer", "sm" },
+          ["clearinventory"]      = { "owner", "coowner", "developer", "sm" },
+          ["clearloadout"]        = { "owner", "coowner", "developer", "sm" },
+          ["setgroup"]            = { "owner", "coowner" },
+          ["save"]                = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["saveall"]             = { "owner", "coowner", "developer", "sm" },
+          ["goto"]                = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["bring"]               = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["kill"]                = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3", "a2", "a1" },
+          ["freeze"]              = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["unfreeze"]            = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["setdim"]              = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3" },
+          ["players"]             = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["noclip"]              = { "owner", "coowner", "developer", "sm", "sa", "a4", "a3", "a2" },
+          ["tpm"]                 = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["coords"]              = { "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["clear"]               = { "user", "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["group"]               = { "user", "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["job"]                 = { "user", "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["info"]                = { "user", "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+          ["playtime"]            = { "user", "owner", "coowner", "developer", "sm", "cm", "op", "sa", "a4", "a3", "a2", "a1" },
+      }
+
   - action: move_path
     src: ./tmp/esx-addons/[esx_addons]
     dest: ./resources/[esx_addons]
