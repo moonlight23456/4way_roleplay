@@ -5,16 +5,6 @@ version: "0.2.1"
 author: 4WAY ROLEPLAY
 description: Magyar ESX Legacy roleplay alap 4WAY sajat rendszerekkel, FRC gazdasaggal es fekete-arany megjelenessel.
 
-variables:
-  svLicense:
-    description: Cfx.re server license key
-    default: ""
-    type: string
-  maxClients:
-    description: Maximalis jatekosletszam
-    default: 48
-    type: number
-
 tasks:
   - action: download_github
     src: https://github.com/citizenfx/cfx-server-data
