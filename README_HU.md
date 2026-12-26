@@ -32,10 +32,12 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 - 4way_report: report beküldés, kategória, cooldown és SQL tárolás.
 - 4way_world: első szellemvadász titkos esemény, tevékenység-adatbázis és jutalomellenőrzés.
 - 4way_activities: első civil munkák, hobbik és titkos tevékenységek szerveroldali ellenőrzéssel.
+- 4way_anticheat: óvatos szerveroldali anomália- és robbanásnaplózás, automatikus kitiltás nélkül.
+- 4way_secrets: rejtett felfedezések és egyszeri jutalmak.
 
 ## Munkák és hobbik
 
-A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`.
+A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`. A rejtett helyek leírása: `SECRETS_HU.md`.
 
 ## Fontos fejlesztési állapot
 
@@ -47,5 +49,6 @@ A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FX
 
 - Soha ne tölts fel Cfx license key-t, adatbázisjelszót, Discord bot tokent vagy webhookot GitHubra.
 - A report és admin műveletek szerveroldali ellenőrzést kapnak.
+- Az anticheat csak naplóz és staffot értesít; nem ad automatikus bant, mert a mozgásellenőrzés téves riasztást is okozhat.
 - A szellemvadászat jutalma szerveroldali pozíció- és lépésellenőrzés után jár.
 - A bizonytalan anti-cheat észlelések automatikus kitiltás helyett naplózást igényelnek.
