@@ -26,3 +26,14 @@ Config.StaffGroups = {
 
 Config.ReportCooldownSeconds = 120
 Config.ActivityReward = { min = 250, max = 450 }
+
+
+-- Add your private Discord webhook URLs locally after installation.
+-- Never commit real webhook URLs or bot tokens to the public repository.
+Config.Webhooks = {
+    admin = '',
+    reports = '',
+    anticheat = '',
+    discoveries = '',
+    activities = ''
+}
