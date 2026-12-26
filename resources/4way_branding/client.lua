@@ -58,7 +58,7 @@ CreateThread(function()
     end
 end)
 
-exports('Notify', function(data)
+local function showNotify(data)
     data = data or {}
     SendNUIMessage({
         action = 'notify',
@@ -66,4 +66,7 @@ exports('Notify', function(data)
         description = data.description or '',
         type = data.type or 'inform'
     })
-end)
+end
+
+RegisterNetEvent('4way_branding:notify', showNotify)
+exports('Notify', showNotify)
