@@ -203,7 +203,7 @@ tasks:
     dest: ./resources/[standalone]/pma-voice
 
   - action: download_file
-    url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
+    url: https://github.com/overextended/oxmysql/releases/download/v2.15.0/oxmysql.zip
     path: ./tmp/oxmysql.zip
 
   - action: unzip
@@ -219,7 +219,7 @@ tasks:
     dest: ./resources/[standalone]
 
   - action: download_file
-    url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
+    url: https://github.com/overextended/ox_target/releases/download/v1.18.1/ox_target.zip
     path: ./tmp/ox_target.zip
 
   - action: unzip
@@ -227,7 +227,7 @@ tasks:
     dest: ./resources/[standalone]
 
   - action: download_file
-    url: https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
+    url: https://github.com/overextended/ox_inventory/releases/download/v2.48.3/ox_inventory.zip
     path: ./tmp/ox_inventory.zip
 
   - action: unzip
@@ -235,7 +235,7 @@ tasks:
     dest: ./resources/[standalone]
 
   - action: download_file
-    url: https://github.com/overextended/ox_doorlock/releases/latest/download/ox_doorlock.zip
+    url: https://github.com/overextended/ox_doorlock/releases/download/v1.23.0/ox_doorlock.zip
     path: ./tmp/ox_doorlock.zip
 
   - action: unzip
