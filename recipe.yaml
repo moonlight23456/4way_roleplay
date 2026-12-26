@@ -454,14 +454,14 @@ tasks:
     file: ./resources/[esx_addons]/esx_ambulancejob/esx_ambulancejob.sql
     search: |
       ALTER TABLE `users`
-      \tADD `is_dead` TINYINT(1) NULL DEFAULT '0'
+      	ADD `is_dead` TINYINT(1) NULL DEFAULT '0'
       ;
     replace: |
-      SET @4way_is_dead_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'is_dead');
-      SET @4way_is_dead_sql = IF(@4way_is_dead_exists = 0, 'ALTER TABLE `users` ADD `is_dead` TINYINT(1) NULL DEFAULT 0', 'SELECT 1');
-      PREPARE 4way_is_dead_stmt FROM @4way_is_dead_sql;
-      EXECUTE 4way_is_dead_stmt;
-      DEALLOCATE PREPARE 4way_is_dead_stmt;
+      SET @fourway_is_dead_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'is_dead');
+      SET @fourway_is_dead_sql = IF(@fourway_is_dead_exists = 0, 'ALTER TABLE `users` ADD `is_dead` TINYINT(1) NULL DEFAULT 0', 'SELECT 1');
+      PREPARE fourway_is_dead_stmt FROM @fourway_is_dead_sql;
+      EXECUTE fourway_is_dead_stmt;
+      DEALLOCATE PREPARE fourway_is_dead_stmt;
 
   - action: query_database
     file: ./resources/[esx_addons]/esx_ambulancejob/esx_ambulancejob.sql
