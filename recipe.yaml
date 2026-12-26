@@ -1,7 +1,7 @@
 $engine: 3
-$onesync: on
+$onesync: "on"
 name: 4WAY ROLEPLAY
-version: 0.2.0
+version: "0.2.1"
 author: 4WAY ROLEPLAY
 description: Magyar ESX Legacy roleplay alap 4WAY sajat rendszerekkel, FRC gazdasaggal es fekete-arany megjelenessel.
 
