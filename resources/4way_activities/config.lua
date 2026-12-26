@@ -76,7 +76,7 @@ ActivitiesConfig.Jobs = {
         points = {
             vector3(2440.4, 4977.2, 46.8),
             vector3(2514.6, 4817.3, 34.9),
-            vector3( prod or 2550.0, 4680.0, 34.0)
+            vector3(2550.0, 4680.0, 34.0)
         }
     },
     fisher = {
