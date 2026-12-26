@@ -207,6 +207,237 @@ tasks:
     search: "INSERT INTO"
     replace: "INSERT IGNORE INTO"
 
+  # Make every ESX addon schema/seed import safe when core SQL or a previous attempt already created it.
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_accessories/esx_accessories.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_accessories/esx_accessories.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_addonaccount/esx_addonaccount.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_addonaccount/esx_addonaccount.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_addoninventory/esx_addoninventory.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_addoninventory/esx_addoninventory.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_ambulancejob/esx_ambulancejob.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_ambulancejob/esx_ambulancejob.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_banking/banking.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_banking/banking.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_basicneeds/esx_basicneeds.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_basicneeds/esx_basicneeds.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_billing/esx_billing.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_billing/esx_billing.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_boat/esx_boat.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_boat/esx_boat.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_datastore/esx_datastore.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_datastore/esx_datastore.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_death/esx_death.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_death/esx_death.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_dmvschool/esx_dmvschool.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_dmvschool/esx_dmvschool.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_drugs/esx_drugs.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_drugs/esx_drugs.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_joblisting/esx_joblisting.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_joblisting/esx_joblisting.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_jobs/esx_jobs.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_jobs/esx_jobs.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_license/esx_license.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_license/esx_license.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_mechanicjob/esx_mechanicjob.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_mechanicjob/esx_mechanicjob.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_optionalneeds/esx_optionalneeds.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_optionalneeds/esx_optionalneeds.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_policejob/esx_policejob.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_policejob/esx_policejob.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_society/esx_society.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_society/esx_society.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_status/esx_status.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_status/esx_status.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_taxijob/esx_taxijob.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_taxijob/esx_taxijob.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_vehicleshop/esx_vehicleshop.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_vehicleshop/esx_vehicleshop.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_weaponshop/esx_weaponshop.sql
+    search: "CREATE TABLE `"
+    replace: "CREATE TABLE IF NOT EXISTS `"
+
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_weaponshop/esx_weaponshop.sql
+    search: "INSERT INTO `"
+    replace: "INSERT IGNORE INTO `"
+
   # Official ESX Legacy Addons database schemas (same upstream release as the resources)
   - action: query_database
     file: ./resources/[esx_addons]/esx_accessories/esx_accessories.sql
