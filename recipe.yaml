@@ -448,12 +448,13 @@ tasks:
           ['scrapmetal'] = {
               label = 'Scrap Metal',
               weight = 80,
-              },
+          },
+      }
     replace: |2
           ['scrapmetal'] = {
               label = 'Scrap Metal',
               weight = 80,
-              },
+          },
       ['phone'] = {
           label = '4WAY Telefon',
           weight = 200,
