@@ -9,10 +9,15 @@ end
 local function logAction(src, action, target, details)
     local xPlayer = ESX.GetPlayerFromId(src)
     if not xPlayer then return end
+    local targetPlayer = target and ESX.GetPlayerFromId(target) or nil
     MySQL.insert('INSERT INTO 4way_admin_logs (staff_identifier, staff_name, action, target_identifier, details) VALUES (?, ?, ?, ?, ?)', {
         xPlayer.identifier, GetPlayerName(src) or 'Unknown', action,
-        target and (ESX.GetPlayerFromId(target) and ESX.GetPlayerFromId(target).identifier or nil) or nil,
+        targetPlayer and targetPlayer.identifier or nil,
         details
+    })
+    exports['4way_core']:SendDiscordLog('admin', 'Admin művelet', ('%s végrehajtotta: %s'):format(GetPlayerName(src) or 'Unknown', action), {
+        { name = 'Célpont', value = target and tostring(target) or 'Nincs', inline = true },
+        { name = 'Részletek', value = tostring(details or 'Nincs'):sub(1, 900), inline = false }
     })
 end
 
