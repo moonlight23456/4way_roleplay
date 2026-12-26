@@ -16,7 +16,8 @@ files {
     'web/style.css',
     'web/hud.js',
     'web/loading.js',
-    'web/logo.svg'
+    'web/logo.svg',
+    'web/frc_coin.png'
 }
 
 client_script 'client.lua'
