@@ -2,7 +2,7 @@ local activeActivity
 local currentPoint
 
 local function notify(message, kind)
-    lib.notify({ title = '4WAY TEVÉKENYSÉGEK', description = message, type = kind or 'inform' })
+    exports['4way_branding']:Notify({ title = '4WAY TEVÉKENYSÉGEK', description = message, type = kind or 'inform' })
 end
 
 local function openActivities()
