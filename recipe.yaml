@@ -435,13 +435,13 @@ tasks:
     file: ./resources/[standalone]/ox_inventory/modules/items/client.lua
     search: |
       Item('phone', function(data, slot)
-      	local success, result = pcall(function()
-      		return exports.npwd:isPhoneVisible()
-      	end)
+          local success, result = pcall(function()
+              return exports.npwd:isPhoneVisible()
+          end)
 
-      	if success then
-      		exports.npwd:setPhoneVisible(not result)
-      	end
+          if success then
+              exports.npwd:setPhoneVisible(not result)
+          end
       end)
     replace: ""
 
@@ -449,26 +449,26 @@ tasks:
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/data/shops.lua
     search: |
-      			{ name = 'cola', price = 10 },
+                  { name = 'cola', price = 10 },
     replace: |
-      			{ name = 'cola', price = 10 },
-      			{ name = 'phone', price = 500 },
-      			{ name = 'sky_phone_sim_registered', price = 100 },
-      			{ name = 'sky_phone_sim_anonymous', price = 50 },
+                  { name = 'cola', price = 10 },
+                  { name = 'phone', price = 500 },
+                  { name = 'sky_phone_sim_registered', price = 100 },
+                  { name = 'sky_phone_sim_anonymous', price = 50 },
 
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/data/items.lua
     search: |
-      	['scrapmetal'] = {
-      		label = 'Scrap Metal',
-      		weight = 80,
-      	},
+          ['scrapmetal'] = {
+              label = 'Scrap Metal',
+              weight = 80,
+          },
       }
     replace: |
-      	['scrapmetal'] = {
-      		label = 'Scrap Metal',
-      		weight = 80,
-      	},
+          ['scrapmetal'] = {
+              label = 'Scrap Metal',
+              weight = 80,
+          },
       ['phone'] = {
           label = '4WAY Telefon',
           weight = 200,
