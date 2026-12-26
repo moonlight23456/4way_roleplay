@@ -38,7 +38,7 @@ tasks:
   - action: connect_database
 
   - action: download_github
-    src: https://github.com/esx-framework/esx-core
+    src: https://github.com/esx-framework/esx_core
     ref: main
     dest: ./tmp/esx-core
 
