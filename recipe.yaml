@@ -444,17 +444,16 @@ tasks:
 
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/data/items.lua
-    search: |
+    search: |2
           ['scrapmetal'] = {
               label = 'Scrap Metal',
               weight = 80,
-          },
-      }
-    replace: |
+              },
+    replace: |2
           ['scrapmetal'] = {
               label = 'Scrap Metal',
               weight = 80,
-          },
+              },
       ['phone'] = {
           label = '4WAY Telefon',
           weight = 200,
