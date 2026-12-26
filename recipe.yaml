@@ -239,9 +239,6 @@ tasks:
     file: ./resources/[esx_addons]/esx_drugs/esx_drugs.sql
 
   - action: query_database
-    file: ./resources/[esx_addons]/esx_garage/esx_garage.sql
-
-  - action: query_database
     file: ./resources/[esx_addons]/esx_joblisting/esx_joblisting.sql
 
   - action: query_database
@@ -270,6 +267,10 @@ tasks:
 
   - action: query_database
     file: ./resources/[esx_addons]/esx_vehicleshop/esx_vehicleshop.sql
+
+  # Garage schema extends owned_vehicles, so it must run after vehicleshop.
+  - action: query_database
+    file: ./resources/[esx_addons]/esx_garage/esx_garage.sql
 
   - action: query_database
     file: ./resources/[esx_addons]/esx_weaponshop/esx_weaponshop.sql
