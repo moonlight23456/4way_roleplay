@@ -1,0 +1,119 @@
+$engine: 3
+$onesync: on
+name: 4WAY ROLEPLAY
+version: 0.1.0
+author: 4WAY ROLEPLAY
+description: Magyar ESX Legacy roleplay alap 4WAY sajat rendszerekkel, FRC gazdasaggal es fekete-arany megjelenessel.
+
+variables:
+  svLicense:
+    description: Cfx.re server license key
+    default: ""
+    type: string
+  maxClients:
+    description: Maximalis jatekosletszam
+    default: 48
+    type: number
+
+tasks:
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: master
+    subpath: resources
+    dest: ./resources/[cfx-default]
+
+  - action: remove_path
+    path: ./resources/[cfx-default]/[gameplay]/chat
+
+  - action: connect_database
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx-core
+    ref: main
+    dest: ./tmp/esx-core
+
+  - action: query_database
+    file: ./tmp/esx-core/[SQL]/legacy.sql
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    dest: ./tmp/esx-addons
+    timeoutSeconds: 900
+
+  - action: move_path
+    src: ./tmp/esx-core/[core]
+    dest: ./resources/[core]
+
+  - action: move_path
+    src: ./tmp/esx-addons/[esx_addons]
+    dest: ./resources/[esx_addons]
+
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/[standalone]/pma-voice
+
+  - action: download_file
+    url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
+    path: ./tmp/oxmysql.zip
+
+  - action: unzip
+    src: ./tmp/oxmysql.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
+    path: ./tmp/ox_lib.zip
+
+  - action: unzip
+    src: ./tmp/ox_lib.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
+    path: ./tmp/ox_target.zip
+
+  - action: unzip
+    src: ./tmp/ox_target.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
+    path: ./tmp/ox_inventory.zip
+
+  - action: unzip
+    src: ./tmp/ox_inventory.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_doorlock/releases/latest/download/ox_doorlock.zip
+    path: ./tmp/ox_doorlock.zip
+
+  - action: unzip
+    src: ./tmp/ox_doorlock.zip
+    dest: ./resources/[standalone]
+
+  - action: download_github
+    src: https://github.com/iLLeniumStudios/illenium-appearance
+    ref: main
+    dest: ./resources/[standalone]/illenium-appearance
+
+  - action: download_github
+    src: https://github.com/moonlight23456/4way_roleplay
+    ref: main
+    dest: ./tmp/4way
+
+  - action: query_database
+    file: ./tmp/4way/database/4way.sql
+
+  - action: move_path
+    src: ./tmp/4way/resources
+    dest: ./resources/[4way]
+
+  - action: move_path
+    src: ./tmp/4way/server.cfg
+    dest: ./server.cfg
+
+  - action: remove_path
+    path: ./tmp
