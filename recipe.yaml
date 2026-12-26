@@ -509,7 +509,7 @@ tasks:
     dest: ./resources/[standalone]/illenium-appearance
 
   - action: query_database
-    file: ./resources/[standalone]/illenium-appearance/sql/esx_users_skin.sql
+    file: ./tmp/4way/database/illenium_skin.sql
 
   # Saját 4WAY adatbázis: automatikus import, nincs kézi phpMyAdmin/SQL futtatás.
   - action: query_database
