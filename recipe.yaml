@@ -476,7 +476,7 @@ tasks:
           consume = 0,
           client = {
               export = 'sky_phone.UsePhoneItem',
-              image = 'https://cfx-nui-sky_phone/config/images/phone.png'
+              image = 'phone.png'
           }
       },
       ['sky_phone_sim_registered'] = {
@@ -524,6 +524,10 @@ tasks:
 
   - action: query_database
     file: ./tmp/4way/database/jobs.sql
+
+  - action: move_path
+    src: ./tmp/4way/resources/4way_branding/web/4way_icon.png
+    dest: ./resources/[standalone]/ox_inventory/web/images/phone.png
 
   - action: move_path
     src: ./tmp/4way/resources
