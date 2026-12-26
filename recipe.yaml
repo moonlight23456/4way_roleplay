@@ -25,6 +25,12 @@ tasks:
   - action: remove_path
     path: ./resources/[cfx-default]/[gameplay]/chat
 
+  # A server.cfg keruljon a connect_database ele, hogy a dbConnectionString behelyettesitheto legyen.
+  - action: download_github
+    src: https://github.com/moonlight23456/4way_roleplay
+    ref: main
+    dest: ./tmp/4way
+
   - action: connect_database
 
   - action: download_github
@@ -239,11 +245,6 @@ tasks:
 
   - action: query_database
     file: ./resources/[standalone]/illenium-appearance/sql/esx_users_skin.sql
-
-  - action: download_github
-    src: https://github.com/moonlight23456/4way_roleplay
-    ref: main
-    dest: ./tmp/4way
 
   - action: query_database
     file: ./tmp/4way/database/4way.sql
