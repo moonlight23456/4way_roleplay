@@ -58,3 +58,16 @@ CREATE TABLE IF NOT EXISTS `4way_discoveries` (
   `discovered_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`identifier`, `discovery_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS `4way_anticheat_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `identifier` VARCHAR(80) NULL,
+  `player_name` VARCHAR(64) NOT NULL,
+  `reason` VARCHAR(64) NOT NULL,
+  `details` TEXT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_4way_ac_created` (`created_at`),
+  KEY `idx_4way_ac_identifier` (`identifier`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
