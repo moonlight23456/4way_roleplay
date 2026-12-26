@@ -14,5 +14,5 @@ RegisterCommand('report', function()
 end, false)
 
 RegisterNetEvent('4way_report:notify', function(message, kind)
-    lib.notify({ title = '4WAY REPORT', description = message, type = kind or 'inform' })
+    exports['4way_branding']:Notify({ title = '4WAY REPORT', description = message, type = kind or 'inform' })
 end)
