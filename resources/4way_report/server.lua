@@ -21,6 +21,10 @@ RegisterNetEvent('4way_report:create', function(category, subject, message)
     local id = MySQL.insert.await('INSERT INTO 4way_reports (player_identifier, player_name, category, subject, message) VALUES (?, ?, ?, ?, ?)', {
         xPlayer.identifier, GetPlayerName(src) or 'Unknown', category, subject, message
     })
+    exports['4way_core']:SendDiscordLog('reports', 'Új játékos report', ('#%s | %s | %s'):format(id, GetPlayerName(src) or 'Unknown', subject), {
+        { name = 'Kategória', value = category, inline = true },
+        { name = 'Üzenet', value = message:sub(1, 900), inline = false }
+    })
     TriggerClientEvent('4way_report:notify', src, ('Report elküldve. Azonosító: #%s'):format(id), 'success')
 
     for _, playerId in ipairs(GetPlayers()) do
@@ -37,7 +41,7 @@ RegisterCommand('reports', function(src)
         if src == 0 then
             for _, row in ipairs(rows) do print(('#%s %s [%s] %s'):format(row.id, row.player_name, row.status, row.subject)) end
         else
-            TriggerClientEvent('ox_lib:notify', src, { title = '4WAY', description = ('Nyitott reportok: %s. Részletek a konzolban / adminpanel következő verziójában.'):format(#rows), type = 'inform' })
+            TriggerClientEvent('4way_branding:notify', src, { title = '4WAY REPORT', description = ('Nyitott reportok: %s.'):format(#rows), type = 'inform' })
         end
     end
 end, false)
