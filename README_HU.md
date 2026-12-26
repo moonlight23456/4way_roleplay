@@ -28,6 +28,7 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 ## Jelenlegi saját rendszerek
 
 - 4way_core: közös beállítások, FRC címke és adminnapló.
+- 4way_factions: rendőrség, megyei rendészet, mentőszolgálat és autószerviz frakciómenü; F6 megnyitás, szolgálat be/ki, online taglista, vezetői felvétel/elbocsátás/rangmódosítás és SQL auditnapló.
 - 4way_admin: duty-kapcsoló, O billentyűs panel, játékoslista, alap adminműveletek.
 - 4way_report: report beküldés, kategória, cooldown és SQL tárolás.
 - 4way_world: első szellemvadász titkos esemény, tevékenység-adatbázis és jutalomellenőrzés.
@@ -40,11 +41,11 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 
 ## Munkák és hobbik
 
-A telepítő az ESX Legacy hivatalos addon-csomagjának fő SQL-sémáit is importálja (rendvédelem, EMS, szerelő, bank, számlázás, garázs, autókereskedés, társadalmi/frakciószámlák és további addonok). A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, taxis, hulladékszállító, autómentő, biztonsági őr, buszsofőr, villanyszerelő, pilóta, újságíró, ingatlanügynök, autókereskedő, szerelő, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, vadászat, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`. A rejtett helyek leírása: `SECRETS_HU.md`.
+A telepítő az ESX Legacy hivatalos addon-csomagjának fő SQL-sémáit is importálja (rendvédelem, EMS, szerelő, bank, számlázás, garázs, autókereskedés, társadalmi/frakciószámlák és további addonok). A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. A `4way_factions` első frakciómodulja a rendőrség, megyei rendészet, mentőszolgálat és autószerviz vezetői tagkezelését és szolgálati állapotát kezeli. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, taxis, hulladékszállító, autómentő, biztonsági őr, buszsofőr, villanyszerelő, pilóta, újságíró, ingatlanügynök, autókereskedő, szerelő, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, vadászat, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`. A rejtett helyek leírása: `SECRETS_HU.md`.
 
 ## Fontos fejlesztési állapot
 
-Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljesen egyedi frakció- és rangmenük, részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, a telefon teljes magyar fordítása és egyedi 4WAY témája, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
+Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, a telefon teljes magyar fordítása és egyedi 4WAY témája, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
 
 A Sky Phone alapértelmezett alkalmazásfelületein a hiányzó magyar fordítások angol tartalék szöveggel jelenhetnek meg; a 4WAY magyar locale első részét külön hozzáadtuk. A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
 
