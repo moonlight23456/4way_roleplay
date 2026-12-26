@@ -201,6 +201,12 @@ tasks:
     src: ./tmp/esx-addons/[esx_addons]
     dest: ./resources/[esx_addons]
 
+  # Make accessories datastore seed safe on databases where ESX core already created these rows.
+  - action: replace_string
+    file: ./resources/[esx_addons]/esx_accessories/esx_accessories.sql
+    search: "INSERT INTO"
+    replace: "INSERT IGNORE INTO"
+
   # Official ESX Legacy Addons database schemas (same upstream release as the resources)
   - action: query_database
     file: ./resources/[esx_addons]/esx_accessories/esx_accessories.sql
