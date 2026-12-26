@@ -27,29 +27,17 @@ CREATE TABLE IF NOT EXISTS `addon_account_data` (
 SET @addon_account_index := (SELECT IF(
 	EXISTS(SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_account_name_owner'),
 	'SELECT 1',
-	'SET @fourway_guard_1_exists = (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_account_name_owner');
-SET @fourway_guard_1_sql = IF(@fourway_guard_1_exists = 0, 'ALTER TABLE `addon_account_data` ADD UNIQUE INDEX `index_addon_account_data_account_name_owner` (`account_name`, `owner`)''))', 'SELECT 1');
-PREPARE fourway_stmt_1 FROM @fourway_guard_1_sql;
-EXECUTE fourway_stmt_1;
-DEALLOCATE PREPARE fourway_stmt_1;
+	'ALTER TABLE `addon_account_data` ADD UNIQUE INDEX `index_addon_account_data_account_name_owner` (`account_name`, `owner`)'));
 PREPARE s FROM @addon_account_index; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @addon_account_index := (SELECT IF(
 	EXISTS(SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_account_name'),
 	'SELECT 1',
-	'SET @fourway_guard_2_exists = (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_account_name');
-SET @fourway_guard_2_sql = IF(@fourway_guard_2_exists = 0, 'ALTER TABLE `addon_account_data` ADD INDEX `index_addon_account_data_account_name` (`account_name`)''))', 'SELECT 1');
-PREPARE fourway_stmt_2 FROM @fourway_guard_2_sql;
-EXECUTE fourway_stmt_2;
-DEALLOCATE PREPARE fourway_stmt_2;
+	'ALTER TABLE `addon_account_data` ADD INDEX `index_addon_account_data_account_name` (`account_name`)'));
 PREPARE s FROM @addon_account_index; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @addon_account_index := (SELECT IF(
 	EXISTS(SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_owner_account_name'),
 	'SELECT 1',
-	'SET @fourway_guard_3_exists = (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'addon_account_data' AND INDEX_NAME = 'index_addon_account_data_owner_account_name');
-SET @fourway_guard_3_sql = IF(@fourway_guard_3_exists = 0, 'ALTER TABLE `addon_account_data` ADD INDEX `index_addon_account_data_owner_account_name` (`owner`, `account_name`)''))', 'SELECT 1');
-PREPARE fourway_stmt_3 FROM @fourway_guard_3_sql;
-EXECUTE fourway_stmt_3;
-DEALLOCATE PREPARE fourway_stmt_3;
+	'ALTER TABLE `addon_account_data` ADD INDEX `index_addon_account_data_owner_account_name` (`owner`, `account_name`)'));
 PREPARE s FROM @addon_account_index; EXECUTE s; DEALLOCATE PREPARE s;
