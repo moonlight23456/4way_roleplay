@@ -342,6 +342,7 @@ tasks:
   - action: download_file
     url: https://github.com/sky-systems/sky_phone/releases/download/1.8.0/sky_phone-1.8.0.zip
     path: ./tmp/sky_phone.zip
+    timeoutSeconds: 900
 
   - action: unzip
     src: ./tmp/sky_phone.zip
