@@ -35,5 +35,6 @@ Config.Webhooks = {
     reports = '',
     anticheat = '',
     discoveries = '',
-    activities = ''
+    activities = '',
+    player = ''
 }
