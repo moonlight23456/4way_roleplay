@@ -12,4 +12,4 @@ shared_script 'config.lua'
 client_script 'client.lua'
 server_scripts { '@oxmysql/lib/MySQL.lua', 'server.lua' }
 
-dependencies { 'es_extended', 'ox_lib', 'oxmysql' }
+dependencies { 'es_extended', 'ox_lib', 'oxmysql', '4way_branding' }
