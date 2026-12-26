@@ -1,7 +1,7 @@
 $engine: 3
 $onesync: on
 name: 4WAY ROLEPLAY
-version: 0.1.0
+version: 0.2.0
 author: 4WAY ROLEPLAY
 description: Magyar ESX Legacy roleplay alap 4WAY sajat rendszerekkel, FRC gazdasaggal es fekete-arany megjelenessel.
 
@@ -25,6 +25,9 @@ tasks:
   - action: remove_path
     path: ./resources/[cfx-default]/[gameplay]/chat
 
+  # A teljes sajat 4WAY repository letoltese: minden resources/ alatti sajat script,
+  # minden database/ alatti SQL es assets/ alatti kep/forditas egy telepitesi csomagban jon le.
+  # A kesobbi move_path lepesek ezeket automatikusan a vegleges helyukre teszik.
   # A server.cfg keruljon a connect_database ele, hogy a dbConnectionString behelyettesitheto legyen.
   - action: download_github
     src: https://github.com/moonlight23456/4way_roleplay
@@ -517,6 +520,7 @@ tasks:
   - action: query_database
     file: ./resources/[standalone]/illenium-appearance/sql/esx_users_skin.sql
 
+  # Saját 4WAY adatbázis: automatikus import, nincs kézi phpMyAdmin/SQL futtatás.
   - action: query_database
     file: ./tmp/4way/database/4way.sql
 
@@ -527,6 +531,8 @@ tasks:
     src: ./tmp/4way/resources/4way_branding/web/4way_icon.png
     dest: ./resources/[standalone]/ox_inventory/web/images/phone.png
 
+  # Az összes saját 4WAY resource egyszerre kerül át (4way_core, admin, report,
+  # anticheat, world, activities, secrets, branding és a később hozzáadott resource-ok is).
   - action: move_path
     src: ./tmp/4way/resources
     dest: ./resources/[4way]
