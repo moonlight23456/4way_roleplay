@@ -34,16 +34,17 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 - 4way_activities: első civil munkák, hobbik és titkos tevékenységek szerveroldali ellenőrzéssel.
 - 4way_anticheat: óvatos szerveroldali anomália- és robbanásnaplózás, automatikus kitiltás nélkül.
 - 4way_secrets: rejtett felfedezések és egyszeri jutalmak.
+- 4way_branding: 4WAY SVG logó, saját loading screen, HUD, FRC kijelzés és logózott értesítések.
 
 ## Munkák és hobbik
 
-A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`. A rejtett helyek leírása: `SECRETS_HU.md`.
+A telepítő az ESX Legacy hivatalos addon-csomagjának fő SQL-sémáit is importálja (rendvédelem, EMS, szerelő, bank, számlázás, garázs, autókereskedés, társadalmi/frakciószámlák és további addonok). A `database/jobs.sql` 24 ESX-munkakört és munkakörönként négy rangfokozatot hoz létre. Ezekhez a teljes frakció- és munkafolyamatok külön fejlesztési lépésekben készülnek el. A `/munka` vagy `/tevekenysegek` paranccsal elérhető első tevékenységmodul: futár, kamionos, favágó, bányász, építőmunkás, gazdálkodó, taxis, hulladékszállító, autómentő, biztonsági őr, buszsofőr, villanyszerelő, pilóta, újságíró, ingatlanügynök, autókereskedő, szerelő, horgászat, fotózás, túrázás, utcai ügyességi futam, búvárkodás, vadászat, kutyasétáltatás és kincskeresés. Részletek: `ACTIVITIES_HU.md`. A rejtett helyek leírása: `SECRETS_HU.md`.
 
 ## Fontos fejlesztési állapot
 
-Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljes frakció- és rangrendszerek, EMS sérülésrendszer, rendvédelem, szerelői munkák, civil munkák, telefon, lakások, járműtulajdon, ruhacsomagok, staff ruha, HUD, loading screen és további easter eggek.
+Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljesen egyedi frakció- és rangmenük, részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, saját telefon, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
 
-A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
+A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
 
 ## Biztonság
 
