@@ -1,0 +1,30 @@
+name: 4WAY resource validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Lua and YAML parser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+          python -m pip install --upgrade pyyaml
+      - name: Validate txAdmin recipe YAML
+        run: python -c "import yaml; yaml.safe_load(open('recipe.yaml', encoding='utf-8')); print('recipe.yaml: OK')"
+      - name: Validate Lua syntax
+        run: |
+          find resources -type f -name '*.lua' -print0 | while IFS= read -r -d '' file; do
+            luac5.4 -p "$file" || exit 1
+            echo "OK $file"
+          done
+      - name: Check manifests
+        run: |
+          find resources -mindepth 2 -maxdepth 2 -name fxmanifest.lua -print | sort
