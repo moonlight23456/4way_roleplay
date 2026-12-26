@@ -3,17 +3,12 @@ local currentStep = 1
 
 local function startGhostHunt()
     if huntActive then
-        lib.notify({ title = 'PARANORMÁLIS JELENSÉG', description = 'Már folyamatban van egy nyomozásod.', type = 'error' })
+        exports['4way_branding']:Notify({ title = 'PARANORMÁLIS JELENSÉG', description = 'Már folyamatban van egy nyomozásod.', type = 'error' })
         return
     end
     huntActive = true
     currentStep = 1
-    lib.notify({
-        title = '4WAY | SZELLEMVADÁSZ',
-        description = 'A rádió furcsa zajt fogott. Keresd meg a három paranormális nyomot a környéken!',
-        type = 'inform',
-        duration = 8000
-    })
+    exports['4way_branding']:Notify({ title = '4WAY | SZELLEMVADÁSZ', description = 'A rádió furcsa zajt fogott. Keresd meg a három paranormális nyomot a környéken!', type = 'inform' })
     TriggerServerEvent('4way_world:beginHunt')
 end
 
@@ -44,10 +39,10 @@ RegisterNetEvent('4way_world:nextClue', function(step)
     if step <= #WorldConfig.GhostHuntPoints then
         local p = WorldConfig.GhostHuntPoints[step]
         SetNewWaypoint(p.x, p.y)
-        lib.notify({ title = 'SZELLEMVADÁSZ', description = ('Új nyom rögzítve (%s/3). Kövesd a GPS-t!'):format(step), type = 'success' })
+        exports['4way_branding']:Notify({ title = 'SZELLEMVADÁSZ', description = ('Új nyom rögzítve (%s/3). Kövesd a GPS-t!'):format(step), type = 'success' })
     else
         huntActive = false
-        lib.notify({ title = 'SZELLEMVADÁSZ', description = 'A nyomozás lezárult. Jelentés elküldve.', type = 'success' })
+        exports['4way_branding']:Notify({ title = 'SZELLEMVADÁSZ', description = 'A nyomozás lezárult. Jelentés elküldve.', type = 'success' })
     end
 end)
 
