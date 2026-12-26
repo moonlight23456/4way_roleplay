@@ -373,6 +373,35 @@ tasks:
     replace: |
       DeviceName = "4WAY Phone",
 
+  # The Configurator uses this generated snapshot as its initial SQL defaults too.
+  - action: replace_string
+    file: ./resources/[standalone]/sky_phone/source/shared/config_default.lua
+    search: |
+      Framework = "auto", -- auto, standalone, esx, qbox, qb
+    replace: |
+      Framework = "esx", -- 4WAY: ESX Legacy
+
+  - action: replace_string
+    file: ./resources/[standalone]/sky_phone/source/shared/config_default.lua
+    search: |
+      Inventory = "auto",
+    replace: |
+      Inventory = "ox",
+
+  - action: replace_string
+    file: ./resources/[standalone]/sky_phone/source/shared/config_default.lua
+    search: |
+      Locale = "en",
+    replace: |
+      Locale = "hu",
+
+  - action: replace_string
+    file: ./resources/[standalone]/sky_phone/source/shared/config_default.lua
+    search: |
+      DeviceName = "iFruit Phone",
+    replace: |
+      DeviceName = "4WAY Phone",
+
   - action: replace_string
     file: ./resources/[standalone]/sky_phone/config/config.lua
     search: |
