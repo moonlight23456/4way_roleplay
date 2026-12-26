@@ -10,6 +10,10 @@ local function logDetection(src, reason, details)
     MySQL.insert('INSERT INTO 4way_anticheat_logs (identifier, player_name, reason, details) VALUES (?, ?, ?, ?)', {
         identifier, playerName, reason, tostring(details or ''):sub(1, 1500)
     })
+    exports['4way_core']:SendDiscordLog('anticheat', 'Anti-cheat riasztás', ('%s | %s'):format(playerName, reason), {
+        { name = 'Játékos ID', value = tostring(src), inline = true },
+        { name = 'Részletek', value = tostring(details or 'Nincs'):sub(1, 900), inline = false }
+    })
 
     print(('[4WAY AC] %s (%s) | %s | %s'):format(playerName, src, reason, details or ''))
     for _, id in ipairs(GetPlayers()) do
