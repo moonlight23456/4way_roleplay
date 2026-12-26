@@ -8,7 +8,7 @@ RegisterNetEvent('4way_world:beginHunt', function()
     if not ped or ped == 0 then return end
     if cooldowns[src] and os.time() < cooldowns[src] then
         TriggerClientEvent('4way_world:cancelHunt', src)
-        TriggerClientEvent('ox_lib:notify', src, { title = 'SZELLEMVADÁSZ', description = 'A következő nyomozás előtt pihenned kell.', type = 'error' })
+        TriggerClientEvent('4way_branding:notify', src, { title = 'SZELLEMVADÁSZ', description = 'A következő nyomozás előtt pihenned kell.', type = 'error' })
         return
     end
     local coords = GetEntityCoords(ped)
