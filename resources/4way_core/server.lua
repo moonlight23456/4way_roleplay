@@ -73,8 +73,8 @@ AddEventHandler('playerJoining', function()
     local src = source
     local name = GetPlayerName(src) or ('ID %s'):format(src)
     playerNames[src] = name
-    MySQL.insert('INSERT INTO 4way_player_logs (player_identifier, player_name, event, details) VALUES (?, ?, ?, ?)', {
-        nil, name, 'join', 'Connected to 4WAY ROLEPLAY'
+    MySQL.insert('INSERT INTO 4way_player_logs (player_identifier, player_name, event, details) VALUES (NULL, ?, ?, ?)', {
+        name, 'join', 'Connected to 4WAY ROLEPLAY'
     })
     sendDiscordLog('player', 'Játékos csatlakozott', ('%s csatlakozott a szerverhez.'):format(name), {
         { name = 'Szerver ID', value = tostring(src), inline = true }
@@ -86,9 +86,15 @@ AddEventHandler('playerDropped', function(reason)
     local name = playerNames[src] or GetPlayerName(src) or ('ID %s'):format(src)
     local xPlayer = ESX.GetPlayerFromId(src)
     local identifier = xPlayer and xPlayer.identifier or nil
-    MySQL.insert('INSERT INTO 4way_player_logs (player_identifier, player_name, event, details) VALUES (?, ?, ?, ?)', {
-        identifier, name, 'leave', tostring(reason or 'Disconnected'):sub(1, 500)
-    })
+    if identifier then
+        MySQL.insert('INSERT INTO 4way_player_logs (player_identifier, player_name, event, details) VALUES (?, ?, ?, ?)', {
+            identifier, name, 'leave', tostring(reason or 'Disconnected'):sub(1, 500)
+        })
+    else
+        MySQL.insert('INSERT INTO 4way_player_logs (player_identifier, player_name, event, details) VALUES (NULL, ?, ?, ?)', {
+            name, 'leave', tostring(reason or 'Disconnected'):sub(1, 500)
+        })
+    end
     sendDiscordLog('player', 'Játékos kilépett', ('%s elhagyta a szervert.'):format(name), {
         { name = 'Szerver ID', value = tostring(src), inline = true },
         { name = 'Indok', value = tostring(reason or 'Ismeretlen'):sub(1, 900), inline = false }
