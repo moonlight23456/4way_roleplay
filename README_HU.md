@@ -34,7 +34,8 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 - 4way_activities: első civil munkák, hobbik és titkos tevékenységek szerveroldali ellenőrzéssel.
 - 4way_anticheat: óvatos szerveroldali anomália- és robbanásnaplózás, automatikus kitiltás nélkül.
 - 4way_secrets: rejtett felfedezések és egyszeri jutalmak.
-- 4way_branding: 4WAY SVG logó, saját loading screen, HUD, FRC kijelzés és logózott értesítések.
+- 4way_branding: 4WAY SVG logó, saját loading screen, HUD, FRC kijelzés, logózott értesítések és 96×96 szerverikon.
+- 4WAY FRC érmeikon az ox_inventory pénzmegjelenítéséhez.
 
 ## Munkák és hobbik
 
