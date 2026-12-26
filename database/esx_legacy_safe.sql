@@ -1161,3 +1161,51 @@ SET @fourway_guard_37_sql = IF(@fourway_guard_37_exists = 0, 'ALTER TABLE `users
 PREPARE fourway_stmt_37 FROM @fourway_guard_37_sql;
 EXECUTE fourway_stmt_37;
 DEALLOCATE PREPARE fourway_stmt_37;
+
+
+-- 4WAY repeat-install safety: one grade per job/grade pair.
+-- Remove only duplicate definitions of the same rank, keeping the oldest row.
+DELETE g1 FROM `job_grades` g1
+INNER JOIN `job_grades` g2
+  ON g1.`job_name` <=> g2.`job_name`
+ AND g1.`grade` = g2.`grade`
+ AND g1.`id` > g2.`id`;
+
+SET @fourway_job_grade_index_exists = (
+  SELECT COUNT(*) FROM information_schema.STATISTICS
+  WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'job_grades'
+    AND INDEX_NAME = 'uq_4way_job_grades_job_grade'
+);
+SET @fourway_job_grade_index_sql = IF(
+  @fourway_job_grade_index_exists = 0,
+  'ALTER TABLE `job_grades` ADD UNIQUE KEY `uq_4way_job_grades_job_grade` (`job_name`, `grade`)',
+  'SELECT 1'
+);
+PREPARE fourway_job_grade_index_stmt FROM @fourway_job_grade_index_sql;
+EXECUTE fourway_job_grade_index_stmt;
+DEALLOCATE PREPARE fourway_job_grade_index_stmt;
+
+-- Fine types are definitions, not player-owned data. Collapse exact duplicate
+-- definitions before adding the unique key used by repeatable police-job seeds.
+DELETE f1 FROM `fine_types` f1
+INNER JOIN `fine_types` f2
+  ON f1.`label` <=> f2.`label`
+ AND f1.`amount` <=> f2.`amount`
+ AND f1.`category` <=> f2.`category`
+ AND f1.`id` > f2.`id`;
+
+SET @fourway_fine_index_exists = (
+  SELECT COUNT(*) FROM information_schema.STATISTICS
+  WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'fine_types'
+    AND INDEX_NAME = 'uq_4way_fine_type_definition'
+);
+SET @fourway_fine_index_sql = IF(
+  @fourway_fine_index_exists = 0,
+  'ALTER TABLE `fine_types` ADD UNIQUE KEY `uq_4way_fine_type_definition` (`label`, `amount`, `category`)',
+  'SELECT 1'
+);
+PREPARE fourway_fine_index_stmt FROM @fourway_fine_index_sql;
+EXECUTE fourway_fine_index_stmt;
+DEALLOCATE PREPARE fourway_fine_index_stmt;
