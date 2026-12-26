@@ -1,10 +1,16 @@
 local ESX = exports['es_extended']:getSharedObject()
 local hunts = {}
+local cooldowns = {}
 
 RegisterNetEvent('4way_world:beginHunt', function()
     local src = source
     local ped = GetPlayerPed(src)
     if not ped or ped == 0 then return end
+    if cooldowns[src] and os.time() < cooldowns[src] then
+        TriggerClientEvent('4way_world:cancelHunt', src)
+        TriggerClientEvent('ox_lib:notify', src, { title = 'SZELLEMVADÁSZ', description = 'A következő nyomozás előtt pihenned kell.', type = 'error' })
+        return
+    end
     local coords = GetEntityCoords(ped)
     if #(coords - WorldConfig.GhostHuntStart) > 5.0 then return end
     if hunts[src] then return end
@@ -27,6 +33,7 @@ RegisterNetEvent('4way_world:checkClue', function(step)
     hunt.step = hunt.step + 1
     if hunt.step > #WorldConfig.GhostHuntPoints then
         hunts[src] = nil
+        cooldowns[src] = os.time() + 600
         local xPlayer = ESX.GetPlayerFromId(src)
         if xPlayer then
             local reward = math.random(WorldConfig.Reward.min, WorldConfig.Reward.max)
@@ -43,4 +50,5 @@ end)
 
 AddEventHandler('playerDropped', function()
     hunts[source] = nil
+    cooldowns[source] = nil
 end)
