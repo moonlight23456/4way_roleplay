@@ -15,7 +15,7 @@ local function logDetection(src, reason, details)
     for _, id in ipairs(GetPlayers()) do
         local staff = tonumber(id)
         if IsPlayerAceAllowed(staff, '4way.anticheat') then
-            TriggerClientEvent('ox_lib:notify', staff, {
+            TriggerClientEvent('4way_branding:notify', staff, {
                 title = '4WAY ANTI-CHEAT',
                 description = ('%s | %s'):format(playerName, reason),
                 type = 'warning'
