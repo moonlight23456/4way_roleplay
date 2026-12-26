@@ -33,6 +33,9 @@ RegisterNetEvent('4way_secrets:discover', function(key)
     })
 
     xPlayer.addMoney(secret.reward)
+    exports['4way_core']:SendDiscordLog('discoveries', 'Titkos felfedezés', ('%s megtalálta: %s'):format(GetPlayerName(src) or 'Unknown', secret.label), {
+        { name = 'Jutalom', value = ('%s FRC'):format(secret.reward), inline = true }
+    })
     MySQL.update('INSERT INTO 4way_activity_progress (identifier, activity, xp, completed) VALUES (?, ?, ?, 1) ON DUPLICATE KEY UPDATE xp = xp + VALUES(xp), completed = completed + 1', {
         xPlayer.identifier, 'secret_discoveries', secret.xp
     })
