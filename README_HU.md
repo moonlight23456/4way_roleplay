@@ -35,6 +35,7 @@ A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel
 - 4way_anticheat: óvatos szerveroldali anomália- és robbanásnaplózás, automatikus kitiltás nélkül.
 - 4way_secrets: rejtett felfedezések és egyszeri jutalmak.
 - 4way_branding: 4WAY SVG logó, saját loading screen, HUD, FRC kijelzés, logózott értesítések és 96×96 szerverikon.
+- sky_phone 1.8.0: ingyenes telefon, ESX + ox_inventory + pma-voice integrációval, telefon és SIM itemekkel, részleges magyar locale-fájllal.
 - 4WAY FRC érmeikon az ox_inventory pénzmegjelenítéséhez.
 
 ## Munkák és hobbik
@@ -43,9 +44,9 @@ A telepítő az ESX Legacy hivatalos addon-csomagjának fő SQL-sémáit is impo
 
 ## Fontos fejlesztési állapot
 
-Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljesen egyedi frakció- és rangmenük, részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, saját telefon, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
+Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: teljesen egyedi frakció- és rangmenük, részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, a telefon teljes magyar fordítása és egyedi 4WAY témája, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
 
-A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
+A Sky Phone alapértelmezett alkalmazásfelületein a hiányzó magyar fordítások angol tartalék szöveggel jelenhetnek meg; a 4WAY magyar locale első részét külön hozzáadtuk. A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
 
 ## Biztonság
 
