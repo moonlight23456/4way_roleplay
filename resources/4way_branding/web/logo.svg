@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8df9b"/><stop offset=".48" stop-color="#D6A84F"/><stop offset="1" stop-color="#8f6421"/></linearGradient></defs>
+<path d="M320 24 575 170v300L320 616 65 470V170z" fill="#090909" stroke="url(#g)" stroke-width="12"/>
+<path d="M320 58 545 188v264L320 582 95 452V188z" fill="none" stroke="#D6A84F" stroke-opacity=".35" stroke-width="3"/>
+<path d="M160 238h146v54h-91v42h78v51h-78v70h-55z" fill="url(#g)"/>
+<path d="M340 238h142v54h-87v31h74v51h-74v27h91v54H340z" fill="url(#g)"/>
+<path d="M170 485h300" stroke="#D6A84F" stroke-width="5"/>
+<text x="320" y="530" text-anchor="middle" fill="#f3d58c" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="9">ROLEPLAY</text>
+</svg>
