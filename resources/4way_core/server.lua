@@ -37,3 +37,31 @@ AddEventHandler('onResourceStart', function(resource)
     if resource ~= GetCurrentResourceName() then return end
     print('^3[4WAY]^7 Core loaded | FRC | black/gold')
 end)
+
+
+local function sendDiscordLog(channel, title, description, fields)
+    local webhook = Config.Webhooks and Config.Webhooks[channel]
+    if type(webhook) ~= 'string' or webhook == '' then return false end
+
+    local embed = {
+        title = tostring(title or '4WAY ROLEPLAY'):sub(1, 256),
+        description = tostring(description or ''):sub(1, 4000),
+        color = 14001743,
+        fields = type(fields) == 'table' and fields or {},
+        footer = { text = '4WAY ROLEPLAY | Audit log' },
+        timestamp = os.date('!%Y-%m-%dT%H:%M:%SZ')
+    }
+
+    PerformHttpRequest(webhook, function(status)
+        if status and status >= 400 then
+            print(('[4WAY DISCORD] Webhook %s returned HTTP %s'):format(channel, status))
+        end
+    end, 'POST', json.encode({
+        username = '4WAY ROLEPLAY',
+        embeds = { embed }
+    }), { ['Content-Type'] = 'application/json' })
+
+    return true
+end
+
+exports('SendDiscordLog', sendDiscordLog)
