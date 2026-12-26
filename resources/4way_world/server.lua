@@ -38,6 +38,9 @@ RegisterNetEvent('4way_world:checkClue', function(step)
         if xPlayer then
             local reward = math.random(WorldConfig.Reward.min, WorldConfig.Reward.max)
             xPlayer.addMoney(reward)
+            exports['4way_core']:SendDiscordLog('discoveries', 'Szellemvadászat teljesítve', ('%s lezárta a paranormális nyomozást.'):format(GetPlayerName(src) or 'Unknown'), {
+                { name = 'Jutalom', value = ('%s FRC'):format(reward), inline = true }
+            })
             MySQL.insert('INSERT INTO 4way_activity_progress (identifier, activity, xp, completed) VALUES (?, ?, ?, 1) ON DUPLICATE KEY UPDATE xp = xp + VALUES(xp), completed = completed + 1', {
                 xPlayer.identifier, 'ghost_hunter', 50
             })
