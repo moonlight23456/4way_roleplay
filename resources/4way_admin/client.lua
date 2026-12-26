@@ -2,11 +2,7 @@ local onDuty = false
 
 RegisterNetEvent('4way_admin:setDuty', function(state)
     onDuty = state == true
-    lib.notify({
-        title = '4WAY ADMIN',
-        description = onDuty and 'Admin Duty bekapcsolva.' or 'Admin Duty kikapcsolva.',
-        type = onDuty and 'success' or 'inform'
-    })
+    exports['4way_branding']:Notify({ title = '4WAY ADMIN', description = onDuty and 'Admin Duty bekapcsolva.' or 'Admin Duty kikapcsolva.', type = onDuty and 'success' or 'inform' })
 end)
 
 RegisterCommand('adminduty', function()
@@ -15,7 +11,7 @@ end, false)
 
 RegisterCommand('4waypanel', function()
     if not onDuty then
-        lib.notify({ title = '4WAY ADMIN', description = 'Előbb lépj Admin Duty-ba: /adminduty', type = 'error' })
+        exports['4way_branding']:Notify({ title = '4WAY ADMIN', description = 'Előbb lépj Admin Duty-ba: /adminduty', type = 'error' })
         return
     end
     TriggerServerEvent('4way_admin:requestPanel')
