@@ -19,7 +19,7 @@ RegisterCommand('4waypanel', function()
         return
     end
     TriggerServerEvent('4way_admin:requestPanel')
-end, false)
+end, true)
 
 RegisterKeyMapping('4waypanel', '4WAY Adminpanel megnyitása', 'keyboard', 'O')
 
