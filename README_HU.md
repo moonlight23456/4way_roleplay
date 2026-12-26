@@ -48,6 +48,10 @@ Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-sz
 
 A Sky Phone alapértelmezett alkalmazásfelületein a hiányzó magyar fordítások angol tartalék szöveggel jelenhetnek meg; a 4WAY magyar locale első részét külön hozzáadtuk. A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
 
+## Naplózás
+
+A 4WAY Core SQL-ben naplózza a játékos csatlakozását/kilépését, az adminműveleteket és a reportokat; a saját anti-cheat, tevékenység és titkos felfedezés események is naplózhatók. A Discord webhook csatornák az `resources/[4way]/4way_core/config.lua` `Config.Webhooks` részében állíthatók be (`admin`, `reports`, `anticheat`, `discoveries`, `activities`, `player`). Ezek alapból üresek, így a nyilvános repository nem tartalmaz titkos URL-t. Telepítés után saját webhookokat helyben kell megadni.
+
 ## Biztonság
 
 - Soha ne tölts fel Cfx license key-t, adatbázisjelszót, Discord bot tokent vagy webhookot GitHubra.
