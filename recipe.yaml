@@ -433,28 +433,14 @@ tasks:
   # Remove ox_inventory's legacy NPWD handler so it cannot intercept the phone item.
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/modules/items/client.lua
-    search: |
-      Item('phone', function(data, slot)
-          local success, result = pcall(function()
-              return exports.npwd:isPhoneVisible()
-          end)
-
-          if success then
-              exports.npwd:setPhoneVisible(not result)
-          end
-      end)
+    search: "Item('phone', function(data, slot)\n          local success, result = pcall(function()\n              return exports.npwd:isPhoneVisible()\n          end)\n\n          if success then\n              exports.npwd:setPhoneVisible(not result)\n          end\n      end)"
     replace: ""
 
   # 4WAY-branded phone and physical SIM items.
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/data/shops.lua
-    search: |
-                  { name = 'cola', price = 10 },
-    replace: |
-                  { name = 'cola', price = 10 },
-                  { name = 'phone', price = 500 },
-                  { name = 'sky_phone_sim_registered', price = 100 },
-                  { name = 'sky_phone_sim_anonymous', price = 50 },
+    search: "{ name = 'cola', price = 10 },"
+    replace: "{ name = 'cola', price = 10 },\n                  { name = 'phone', price = 500 },\n                  { name = 'sky_phone_sim_registered', price = 100 },\n                  { name = 'sky_phone_sim_anonymous', price = 50 },"
 
   - action: replace_string
     file: ./resources/[standalone]/ox_inventory/data/items.lua
