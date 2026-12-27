@@ -23,20 +23,20 @@ add_principal identifier.license:SAJAT_LICENSE group.owner
 
 A csoportok: owner, coowner, developer, sm, cm, op, ac, sa, a4, a3, a2, a1, helper. A txAdmin recept az `es_extended/shared/config/main.lua` fájlban is beállítja az ESX `Config.AdminGroups`, `Config.CommandPermissions` listáit, és a készpénz megnevezését FRC-re állítja. A `helper` szándékosan nem kap ESX admin parancsjogot.
 
-A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel nyílik, de előtte `/adminduty` paranccsal szolgálatba kell lépni. Az ESX parancs-ACE regisztrációhoz a `server.cfg` engedélyezi az `es_extended` számára az `add_ace`, `add_principal` és `remove_principal` parancsokat.
+A 4WAY adminműveletek ACE jogosultságokat használnak. A menü O billentyűvel nyílik, de előtte `/adminduty` paranccsal szolgálatba kell lépni. Az admin NUI a játékoslistát, keresést, frissítést és a szerver által engedélyezett játékosműveleteket jeleníti meg. Az ESX parancs-ACE regisztrációhoz a `server.cfg` engedélyezi az `es_extended` számára az `add_ace`, `add_principal` és `remove_principal` parancsokat.
 
 ## Jelenlegi saját rendszerek
 
 - 4way_core: közös beállítások, FRC címke és adminnapló.
 - 4way_factions: rendőrség, megyei rendészet, mentőszolgálat és autószerviz frakciómenü; F6 megnyitás, szolgálat be/ki, online taglista, vezetői felvétel/elbocsátás/rangmódosítás és SQL auditnapló.
-- 4way_admin: duty-kapcsoló, O billentyűs panel, játékoslista, alap adminműveletek.
+- 4way_admin: Duty-kapcsoló, O billentyűs fekete-arany NUI adminpanel, játékoslista, keresés, frissítés, Bring/Goto/Revive/Heal/Freeze műveletek és szerveroldali jogosultság-ellenőrzés.
 - 4way_report: report beküldés, kategória, cooldown és SQL tárolás.
 - 4way_world: első szellemvadász titkos esemény, tevékenység-adatbázis és jutalomellenőrzés.
 - 4way_activities: első civil munkák, hobbik és titkos tevékenységek szerveroldali ellenőrzéssel.
 - 4way_anticheat: óvatos szerveroldali anomália- és robbanásnaplózás, automatikus kitiltás nélkül.
 - 4way_secrets: rejtett felfedezések és egyszeri jutalmak.
 - 4way_branding: 4WAY SVG logó, saját loading screen, HUD, FRC kijelzés, logózott értesítések és 96×96 szerverikon.
-- sky_phone 1.8.0: ingyenes telefon, ESX + ox_inventory + pma-voice integrációval, telefon és SIM itemekkel, részleges magyar locale-fájllal.
+- Sky Phone: jelenleg nincs a txAdmin receptbe építve; külön telepítési lépésként kezelendő, mert a release letöltése korábban időtúllépéssel leállt.
 - 4WAY FRC érmeikon az ox_inventory pénzmegjelenítéséhez.
 
 ## Munkák és hobbik
@@ -45,7 +45,7 @@ A telepítő az ESX Legacy hivatalos addon-csomagjának fő SQL-sémáit is impo
 
 ## Fontos fejlesztési állapot
 
-Ez a repository az első telepíthető fejlesztési mérföldkő. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, a telefon teljes magyar fordítása és egyedi 4WAY témája, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
+Ez a repository fejlesztés alatt álló, telepítővel rendelkező szerverprojekt; a teljes éles RP-szerver még nincs kész vagy végigtesztelve. A teljes RP-szerverhez további tesztelés és külön rendszerek szükségesek: részletes EMS sérülésrendszer, saját rendvédelmi adatbázis, járműtulajdon és kulcskezelés, a telefon teljes magyar fordítása és egyedi 4WAY témája, lakásrendszer, licencelt ruhacsomagok és logózott staff egyenruha, valamint további easter eggek. Az alap ESX addonok funkciói a telepítőben szerepelnek, de a teljes 4WAY testreszabásuk és a szerveroldali játékteszt még hátravan.
 
 A Sky Phone alapértelmezett alkalmazásfelületein a hiányzó magyar fordítások angol tartalék szöveggel jelenhetnek meg; a 4WAY magyar locale első részét külön hozzáadtuk. A mostani alap nem tekinthető hibamentesnek vagy teljesen teszteltnek, amíg FXServeren, tiszta adatbázissal és klienssel végig nincs próbálva. A 4WAY arculati modul saját loading screent és HUD-ot használ; a régi ESX HUD, scoreboard, pause menu és admin menu nem indul, hogy ne fedjék egymást. A 3rd-party resource-ok a saját upstream licencük és verziójuk szerint töltődnek le.
 
