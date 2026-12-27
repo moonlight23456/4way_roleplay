@@ -1,8 +1,24 @@
 local onDuty = false
+local panelOpen = false
+
+local function notify(message, kind)
+    exports['4way_branding']:Notify({
+        title = '4WAY ADMIN',
+        description = tostring(message or ''),
+        type = kind or 'inform'
+    })
+end
+
+RegisterNetEvent('4way_admin:notify', notify)
 
 RegisterNetEvent('4way_admin:setDuty', function(state)
     onDuty = state == true
-    exports['4way_branding']:Notify({ title = '4WAY ADMIN', description = onDuty and 'Admin Duty bekapcsolva.' or 'Admin Duty kikapcsolva.', type = onDuty and 'success' or 'inform' })
+    if not onDuty then
+        panelOpen = false
+        SetNuiFocus(false, false)
+        SendNUIMessage({ action = 'close' })
+    end
+    notify(onDuty and 'Admin Duty bekapcsolva.' or 'Admin Duty kikapcsolva.', onDuty and 'success' or 'inform')
 end)
 
 RegisterCommand('adminduty', function()
@@ -11,62 +27,43 @@ end, false)
 
 RegisterCommand('4waypanel', function()
     if not onDuty then
-        exports['4way_branding']:Notify({ title = '4WAY ADMIN', description = 'Előbb lépj Admin Duty-ba: /adminduty', type = 'error' })
+        notify('Előbb lépj Admin Duty-ba: /adminduty', 'error')
         return
     end
     TriggerServerEvent('4way_admin:requestPanel')
-end, true)
+end, false)
 
 RegisterKeyMapping('4waypanel', '4WAY Adminpanel megnyitása', 'keyboard', 'O')
 
 RegisterNetEvent('4way_admin:openPanel', function(data)
     if not onDuty then return end
+    panelOpen = true
+    SetNuiFocus(true, true)
+    SendNUIMessage({ action = 'open', data = data or { players = {} } })
+end)
 
-    local options = {
-        {
-            title = 'Játékosok listája',
-            icon = 'users',
-            onSelect = function()
-                local rows = {}
-                for _, player in ipairs(data.players or {}) do
-                    rows[#rows + 1] = {
-                        title = ('[%s] %s'):format(player.id, player.name),
-                        description = player.ping and ('Ping: %s ms'):format(player.ping) or '',
-                        onSelect = function()
-                            lib.registerContext({
-                                id = '4way_player_actions',
-                                title = 'Játékos műveletek',
-                                menu = '4way_admin_main',
-                                options = {
-                                    { title = 'Bring', onSelect = function() TriggerServerEvent('4way_admin:playerAction', 'bring', player.id) end },
-                                    { title = 'Goto', onSelect = function() TriggerServerEvent('4way_admin:playerAction', 'goto', player.id) end },
-                                    { title = 'Revive', onSelect = function() TriggerServerEvent('4way_admin:playerAction', 'revive', player.id) end },
-                                    { title = 'Heal', onSelect = function() TriggerServerEvent('4way_admin:playerAction', 'heal', player.id) end },
-                                    { title = 'Freeze / unfreeze', onSelect = function() TriggerServerEvent('4way_admin:playerAction', 'freeze', player.id) end }
-                                }
-                            })
-                            lib.showContext('4way_player_actions')
-                        end
-                    }
-                end
-                lib.registerContext({ id = '4way_admin_players', title = 'Játékosok', menu = '4way_admin_main', options = rows })
-                lib.showContext('4way_admin_players')
-            end
-        },
-        {
-            title = 'Duty kikapcsolása',
-            icon = 'power-off',
-            onSelect = function() TriggerServerEvent('4way_admin:toggleDuty') end
-        }
-    }
+RegisterNetEvent('4way_admin:closePanel', function()
+    panelOpen = false
+    SetNuiFocus(false, false)
+    SendNUIMessage({ action = 'close' })
+end)
 
-    lib.registerContext({
-        id = '4way_admin_main',
-        title = '4WAY ROLEPLAY | ADMIN',
-        description = 'Fekete-arany adminisztráció',
-        options = options
-    })
-    lib.showContext('4way_admin_main')
+RegisterNUICallback('close', function(_, cb)
+    panelOpen = false
+    SetNuiFocus(false, false)
+    cb({ ok = true })
+end)
+
+RegisterNUICallback('refresh', function(_, cb)
+    if onDuty then TriggerServerEvent('4way_admin:refreshPanel') end
+    cb({ ok = true })
+end)
+
+RegisterNUICallback('action', function(data, cb)
+    if onDuty and data and data.action and data.target then
+        TriggerServerEvent('4way_admin:playerAction', data.action, tonumber(data.target))
+    end
+    cb({ ok = true })
 end)
 
 RegisterNetEvent('4way_admin:clientAction', function(action, coords)
@@ -85,5 +82,11 @@ RegisterNetEvent('4way_admin:clientAction', function(action, coords)
         SetEntityCoords(ped, coords.x, coords.y, coords.z, false, false, false, false)
     elseif action == 'goto' and coords then
         SetEntityCoords(ped, coords.x, coords.y, coords.z, false, false, false, false)
+    end
+end)
+
+AddEventHandler('onResourceStop', function(resource)
+    if resource == GetCurrentResourceName() then
+        SetNuiFocus(false, false)
     end
 end)
