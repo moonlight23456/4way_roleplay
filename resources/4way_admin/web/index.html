@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>4WAY ROLEPLAY | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="hidden">
+    <section class="panel">
+      <header class="topbar">
+        <div class="brand"><div class="mark">4W</div><div><strong>4WAY ROLEPLAY</strong><small>ADMINISTRATION PANEL</small></div></div>
+        <div class="top-meta"><span id="rank">STAFF</span><button id="close" class="close" aria-label="Bezárás">×</button></div>
+      </header>
+      <section class="welcome">
+        <div><p class="eyebrow">VEZÉRLŐPULT</p><h1>Adminisztráció</h1><p class="muted">Szerverfelügyelet és játékoskezelés</p></div>
+        <div class="online"><strong id="online">0</strong><span>ONLINE JÁTÉKOS</span></div>
+      </section>
+      <nav class="tabs"><button class="tab active">Játékosok</button><button id="refresh" class="refresh">↻ Frissítés</button></nav>
+      <div class="search-wrap"><input id="search" type="search" placeholder="Keresés név vagy szerver ID alapján…"></div>
+      <div class="table-head"><span>JÁTÉKOS</span><span>AZONOSÍTÓ</span><span>PING</span><span>MUNKAKÖR</span><span>MŰVELETEK</span></div>
+      <div id="players" class="players"></div>
+      <footer><span><i></i> ADMIN DUTY AKTÍV</span><span>Bezárás: O / ESC</span></footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
