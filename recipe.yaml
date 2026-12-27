@@ -373,6 +373,9 @@ tasks:
     src: ./tmp/4way/4way_icon.png
     dest: ./4way_icon.png
 
+  - action: remove_path
+    path: ./resources/[standalone]/ox_inventory/web/images/money.png
+
   - action: move_path
     src: ./tmp/4way/assets/4way_frc.png
     dest: ./resources/[standalone]/ox_inventory/web/images/money.png
