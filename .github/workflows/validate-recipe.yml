@@ -1,18 +1,36 @@
-name: Validate txAdmin recipe
+name: Validate 4WAY resources
 
 on:
   push:
     paths:
-      - recipe.yaml
-      - .github/workflows/validate-recipe.yml
+      - 'recipe.yaml'
+      - 'resources/**'
+      - '.github/workflows/**'
+  pull_request:
   workflow_dispatch:
 
 jobs:
-  yaml-check:
+  validation:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Parse recipe YAML
+      - name: Install Lua validator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+      - name: Validate Lua syntax
+        run: |
+          find resources -type f -name '*.lua' -print0 | xargs -0 -r -n1 luac5.4 -p
+      - name: Validate JavaScript syntax
+        run: |
+          find resources -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Validate JSON files
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            python3 -m json.tool "$file" >/dev/null
+          done < <(find resources -type f -name '*.json' -print0)
+      - name: Validate txAdmin recipe YAML
         run: |
           ruby -e 'require "yaml"; YAML.load_file("recipe.yaml", aliases: true); puts "recipe.yaml: valid YAML"'
