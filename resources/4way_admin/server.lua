@@ -93,7 +93,7 @@ RegisterNetEvent('4way_admin:playerAction', function(action, target)
         return
     end
 
-    local permitted = { bring = true, goto = true, revive = true, heal = true, freeze = true }
+    local permitted = { bring = true, ['goto'] = true, revive = true, heal = true, freeze = true }
     if type(action) ~= 'string' or not permitted[action] then
         notify(src, 'Ismeretlen admin művelet.', 'error')
         return
