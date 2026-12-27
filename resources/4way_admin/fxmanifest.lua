@@ -4,8 +4,16 @@ lua54 'yes'
 
 name '4way_admin'
 author '4WAY ROLEPLAY'
-description 'Duty-gated admin panel and server-validated tools'
-version '0.1.0'
+description 'Duty-gated black and gold admin NUI with server-validated player tools'
+version '0.2.0'
+
+ui_page 'web/index.html'
+
+files {
+    'web/index.html',
+    'web/style.css',
+    'web/app.js'
+}
 
 shared_script '@ox_lib/init.lua'
 client_script 'client.lua'
